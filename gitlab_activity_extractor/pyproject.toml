@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=82.0.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main"]
+packages = ["app"]
+
+[project]
+name = "gitlab-activity-extractor"
+version = "0.0.1"
+description = "Export a GitLab user's activity (commits and merge requests) to a single JSON file."
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Sergey Boykov", email = "boikov.sa@nsd.ru"},
+]
+license = {text = "Proprietary"}
+dependencies = [
+    "aiohappyeyeballs>=2.6.1",
+    "aiohttp>=3.13.3",
+    "aiosignal>=1.4.0",
+    "attrs>=25.4.0",
+    "certifi>=2026.2.25",
+    "charset-normalizer>=3.4.5",
+    "frozenlist>=1.8.0",
+    "idna>=3.11",
+    "multidict>=6.7.1",
+    "propcache>=0.4.1",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.5",
+    "typing_extensions>=4.15.0",
+    "urllib3>=2.6.3",
+    "yarl>=1.23.0"
+]
+
+[project.scripts]
+gitlab-activity-extractor = "main:main"
+
+[project.optional-dependencies]
+dev = [
+    "codespell>=2.4.1",
+    "pre-commit>=4.2.0",
+    "sqlfluff>=3.3.1",
+    "ruff>=0.11.4",
+    "yamllint>=1.37.0",
+]
+
+[tool.ruff]
+exclude = [
+    ".venv",
+    ".vscode",
+    "site-packages",
+    "venv",
+]
+line-length = 120
+indent-width = 4
+select = ["I"]  # Enable import sorting
+
+[tool.ruff.lint]
+# D105: Missing docstring in magic method
+# D107: Missing docstring in __init__
+# D400 First line should end with a period
+# D401: First line should be in imperative mood
+# D403: First line should end with a period
+# D415: Section should end with a period
+# D418: Function/ Method decorated with @overload shouldn’t contain a docstring
+ignore = ["D105", "D107", "D400", "D401", "D403", "D415", "D418"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2

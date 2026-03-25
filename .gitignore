@@ -1,0 +1,8 @@
+.venv
+*.egg-info
+output
+__pycache__
+.vscode
+.env
+.cursor
+.ruff_cache

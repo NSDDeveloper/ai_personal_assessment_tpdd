@@ -1,0 +1,29 @@
+# .pre-commit-config.yaml
+
+repos:
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  - repo: local
+    hooks:
+      - id: yamllint
+        name: yamllint (UTF-8)
+        entry: python -X utf8 -m yamllint -c gitlab_activity_summarizer/.yamllint
+        language: system
+        types: [yaml]
+
+  - repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: "v0.11.4"
+    hooks:
+      - id: ruff
+        args: [--config, gitlab_activity_summarizer/pyproject.toml, --fix]
+        files: .py$
+        exclude: __init__.py
+      - id: ruff-format
+        args: [--config, gitlab_activity_summarizer/pyproject.toml]
+        files: .py$
+        exclude: __init__.py
